@@ -1,0 +1,91 @@
+# ============================================================
+# Rust
+# ============================================================
+/target/
+# NOTE: Cargo.lock is intentionally committed (see UPSTREAM.md rationale).
+# This ensures reproducible CI builds for all contributors.
+**/*.rs.bk
+*.pdb
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+MANIFEST
+
+# ============================================================
+# Maturin / PyO3
+# ============================================================
+.maturin/
+
+# ============================================================
+# Virtual environments
+# ============================================================
+.venv/
+venv/
+env/
+.env/
+ENV/
+
+# ============================================================
+# IDEs
+# ============================================================
+# VS Code
+.vscode/
+# JetBrains
+.idea/
+*.iml
+*.iws
+# Vim/Neovim
+*.swp
+*.swo
+*~
+.netrwhist
+# Emacs
+*~
+\#*\#
+.\#*
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ============================================================
+# OS artifacts
+# ============================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# Benchmarks / Profiling
+# ============================================================
+# Criterion output (regenerated on each run)
+target/criterion/
+flamegraph.svg
+perf.data
+perf.data.old
+*.perf
+
+# ============================================================
+# Generated / Temporary
+# ============================================================
+*.tmp
+*.bak
+*.log
+.cache/
+tmp/

@@ -1,0 +1,10 @@
+# rust-toolchain.toml
+#
+# This file pins every developer and every CI runner to the same Rust toolchain.
+# rustup reads this file automatically — no manual `rustup override` needed.
+#
+# To update: change `channel` and run `rustup update stable`.
+
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "textdistance"
+version = "0.1.0"
+description = "High-performance Rust port of the Python textdistance library"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = ["text", "distance", "similarity", "levenshtein", "nlp"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing",
+]
+
+[project.urls]
+Homepage = "https://github.com/akshatmittal61/textdistance-rs"
+Repository = "https://github.com/akshatmittal61/textdistance-rs"
+"Bug Tracker" = "https://github.com/akshatmittal61/textdistance-rs/issues"
+
+[tool.maturin]
+# The Rust features to activate when building the Python extension.
+features = ["python"]
+# Directory containing the Python package source.
+python-source = "python"
+# Name of the Rust #[pymodule] function (must match lib.rs).
+module-name = "textdistance._textdistance"
+# Stable ABI: one wheel works across Python 3.10+ without recompiling.
+# See: https://www.maturin.rs/distribution.html#abi3
+bindings = "pyo3"

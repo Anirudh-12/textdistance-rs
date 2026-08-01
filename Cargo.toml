@@ -1,0 +1,102 @@
+[package]
+name = "textdistance"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["PORT MORTEM 2026 Contributors"]
+description = "High-performance Rust port of the Python textdistance library with PyO3 Python bindings"
+license = "MIT"
+repository = "https://github.com/akshatmittal61/textdistance-rs"
+homepage = "https://github.com/akshatmittal61/textdistance-rs"
+documentation = "https://docs.rs/textdistance"
+readme = "README.md"
+keywords = ["text", "distance", "similarity", "nlp", "python"]
+categories = ["text-processing", "algorithms", "science"]
+exclude = ["tests/original/**", "benches/data/**", ".github/**"]
+
+# ============================================================
+# Library configuration
+# ============================================================
+# cdylib   — produces the Python extension (.so / .pyd)
+# rlib     — produces the Rust library for use in other Rust crates
+[lib]
+name = "textdistance"
+crate-type = ["cdylib", "rlib"]
+
+# ============================================================
+# Feature flags
+# ============================================================
+# Designed to be additive — features should not conflict.
+#
+# - `python`   Gate all PyO3/maturin code behind this flag so the
+#              pure Rust library can be used without a Python installation.
+# - `simd`     Reserved for SIMD-accelerated algorithm variants (future).
+# - `nightly`  Reserved for nightly-only Rust features (future).
+[features]
+default = ["python"]
+python = ["pyo3/extension-module"]
+simd = []
+nightly = []
+
+# ============================================================
+# Runtime dependencies
+# ============================================================
+[dependencies]
+# PyO3: Rust ↔ Python bindings.
+# `abi3-py310` produces a stable-ABI wheel compatible with Python ≥3.10
+# without needing a separate wheel per Python version.
+pyo3 = { version = "0.23", features = ["abi3-py310"], optional = true }
+
+# hashbrown: faster HashMap / HashSet (same algorithm as std but with
+# SIMD acceleration and no Rust stdlib dependency on insertion order).
+hashbrown = "0.15"
+
+# smallvec: stack-allocated vector for small collections — avoids heap
+# allocation for short strings and token lists.
+smallvec = { version = "1", features = ["union"] }
+
+# anyhow: ergonomic error propagation for application-level errors.
+anyhow = "1"
+
+# thiserror: derive macro for library-quality error types.
+thiserror = "2"
+
+# ============================================================
+# Development-only dependencies
+# ============================================================
+[dev-dependencies]
+# criterion: statistical benchmarking framework.
+criterion = { version = "0.5", features = ["html_reports"] }
+
+# proptest: property-based testing — essential for verifying behavioral
+# equivalence against the Python reference implementation.
+proptest = "1"
+
+# ============================================================
+# Benchmark harness
+# ============================================================
+[[bench]]
+name = "benchmark"
+harness = false   # required: Criterion provides its own harness
+
+# ============================================================
+# Release profile — optimised for distribution builds
+# ============================================================
+[profile.release]
+# Link-Time Optimisation: allows the linker to inline and dead-strip
+# across compilation units. Significantly improves throughput.
+lto = true
+# Single codegen unit: disables parallel codegen for maximum
+# optimisation at the cost of longer compile times.
+codegen-units = 1
+# Strip debug symbols from release builds.
+strip = "symbols"
+# Optimise for speed.
+opt-level = 3
+
+# ============================================================
+# Dev profile — faster iteration during development
+# ============================================================
+[profile.dev]
+opt-level = 0
+debug = true
